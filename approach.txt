@@ -1,0 +1,53 @@
+# Approach Summary for snac.py
+
+This document summarizes the different approaches and experiments tried in the project files, focusing on building a terminal client for Snac2 using Python and Textual.
+
+## snac_client.py
+  - Async TUI client for Snac2 (Mastodon-like).
+  - Posting, timeline, notifications, post details, and interactions (reply, favorite, bookmark, open in browser).
+  - OAuth login workflow with browser-based authentication.
+  - Secure credential storage in ~/.config/snac-py/credentials.json.
+  - Automatic credential loading on startup.
+  - Falls back to environment variables if credentials file doesn't exist.
+  - Custom notification system and advanced UI components.
+
+## main2.py
+  - Basic TUI for posting and viewing timeline.
+  - Notification support via key events.
+  - Uses `snac.tcss` for styling.
+  - Less advanced than `snac_client.py` (no post details, limited interactions).
+
+## works_with_only_timeline.py
+  - Simplified TUI for timeline and posting.
+  - Notification support.
+  - Button-based navigation.
+  - Feedback via print statements and error handling.
+  - No advanced post interactions or modal screens.
+
+## snac.tcss, snac2.tcss, extras/*.tcss
+  - Grid layouts, color themes, button styles, notification boxes, error messages.
+  - "Hackeristic" green/black themes in extras.
+  - Some files omit buttons or focus on header/footer styling.
+
+## API Endpoints Used
+
+The following API endpoints are used across the project files to interact with the Snac2 server:
+
+### Authentication Endpoints
+- `POST /api/v1/apps` — Register a new OAuth application. Returns client_id and client_secret.
+- `GET /oauth/authorize` — OAuth authorization endpoint (opened in browser).
+- `POST /oauth/token` — Exchange authorization code for access token.
+
+### Content Endpoints
+- `POST /api/v1/statuses` — Create a new post (toot). Requires authentication via Bearer token.
+- `GET /api/v1/timelines/home` — Fetch the home timeline for the authenticated user. Returns a list of posts.
+- `GET /api/v1/notifications` — Retrieve notifications for the user, such as mentions, favorites, and follows.
+- `POST /api/v1/statuses/{id}/favourite` — Favorite a post.
+- `POST /api/v1/statuses/{id}/bookmark` — Bookmark a post.
+
+All content endpoints require the `Authorization: Bearer <API_TOKEN>` header. The token is obtained through OAuth flow or loaded from saved credentials.
+
+- The main working solution is in `snac_client.py`, which combines all required features and robust UI.
+## Next Steps
+- Continue development in `snac_client.py`.
+## Next Steps
